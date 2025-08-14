@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Handytech • Reliable Home Repairs & Improvements</title>
+  <meta name="description" content="Handytech provides fast, reliable handyman services—repairs, installations, and small renovations for homes and businesses." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%94%A8%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#0b1225;        /* slightly darker for header */
+      --text:#e5e7eb;         /* gray-200 */
+      --muted:#94a3b8;        /* slate-400 */
+      --brand:#f43f5e;        /* rose-500 */
+      --brand-2:#22c55e;      /* green-500 */
+      --card:#111827;         /* gray-900 */
+      --ring:#f59e0b;         /* amber-500 */
+      --white:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: linear-gradient(180deg, #0b1020, #0f172a 35%, #0f172a 100%); color: var(--text); }
+
+    /* Header */
+    header{ position: sticky; top:0; z-index:50; background: rgba(11,18,37,.75); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(148,163,184,.15); }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .nav{ display:flex; align-items:center; justify-content:space-between; height:70px; }
+    .brand{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.4px; }
+    .brand-logo{ width:38px; height:38px; border-radius:10px; background: radial-gradient(circle at 30% 30%, #f87171, #f43f5e 60%, #b91c1c); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand-logo svg{ width:22px; height:22px; fill: var(--white); }
+    nav ul{ display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+    nav a{ color:var(--text); text-decoration:none; padding:10px 12px; border-radius:12px; font-weight:600; }
+    nav a:hover{ background: rgba(148,163,184,.15); }
+    .cta-btn{ background: var(--brand); color: var(--white); padding:10px 16px; border-radius: 999px; font-weight:800; text-decoration:none; box-shadow: var(--shadow); }
+    .cta-btn:hover{ opacity:.92; }
+    .menu-toggle{ display:none; background:none; border:0; color:var(--text); font-size:28px; }
+
+    /* Hero */
+    .hero{ padding: 72px 0 56px; position:relative; overflow:hidden; }
+    .hero-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap:48px; align-items:center; }
+    .kicker{ color: var(--brand-2); font-weight:800; letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; }
+    h1{ font-size: clamp(2rem, 3.4vw + 1rem, 3.4rem); line-height:1.05; margin: 10px 0 18px; }
+    .lead{ color: var(--muted); font-size: clamp(1rem, .8vw + .8rem, 1.15rem); max-width: 56ch; }
+    .hero-cta{ margin-top: 26px; display:flex; gap:14px; flex-wrap:wrap; }
+    .outline{ border:2px solid rgba(148,163,184,.3); border-radius:999px; padding:10px 16px; text-decoration:none; color:var(--text); font-weight:700; }
+    .hero-card{ background: linear-gradient(180deg, rgba(17,24,39,.7), rgba(17,24,39,.4)); border:1px solid rgba(148,163,184,.2); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+    .hero-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .badge{ font-size:.85rem; background: rgba(34,197,94,.15); color:#bbf7d0; border:1px solid rgba(34,197,94,.35); padding:6px 12px; border-radius:999px; }
+
+    /* Sections */
+    section{ padding: 64px 0; }
+    .section-title{ font-size: clamp(1.6rem, 1.6vw + 1rem, 2.2rem); margin: 0 0 18px; }
+    .muted{ color: var(--muted); }
+
+    /* Services */
+    .grid{ display:grid; gap:18px; }
+    .services{ grid-template-columns: repeat(3, 1fr); }
+    .card{ background: var(--card); border:1px solid rgba(148,163,184,.15); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card h3{ margin:0 0 8px; font-size:1.15rem; }
+    .card p{ margin:0; color: var(--muted); }
+
+    /* Why */
+    .why{ grid-template-columns: repeat(3, 1fr); }
+    .why .point{ display:flex; gap:12px; align-items:flex-start; }
+    .why .icon{ width:36px; height:36px; display:grid; place-items:center; background: rgba(244,63,94,.18); border:1px solid rgba(244,63,94,.35); border-radius:12px; flex:0 0 auto; }
+
+    /* Testimonials */
+    .testimonials{ grid-template-columns: repeat(3, 1fr); }
+    .quote{ font-style: italic; }
+
+    /* Contact */
+    form{ display:grid; gap:12px; max-width: 620px; }
+    input, textarea{ width:100%; background:#0b1020; border:1px solid rgba(148,163,184,.35); color:var(--text); padding:12px 14px; border-radius:14px; font-size:1rem; }
+    textarea{ min-height:120px; resize: vertical; }
+    .submit{ background: var(--brand); color: var(--white); border:0; padding:12px 16px; border-radius:14px; font-weight:800; cursor:pointer; }
+    .submit:hover{ opacity:.95; }
+    .notice{ font-size:.9rem; color: var(--muted); }
+    .contact-card{ display:grid; grid-template-columns: 1fr; gap:12px; }
+
+    /* Footer */
+    footer{ padding: 30px 0 60px; border-top:1px solid rgba(148,163,184,.15); color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .services, .why, .testimonials{ grid-template-columns: 1fr; }
+      nav ul{ display:none; position:absolute; top:70px; right:20px; background: var(--panel); border:1px solid rgba(148,163,184,.2); border-radius:16px; padding:10px; width: min(92vw, 320px); box-shadow: var(--shadow); }
+      nav ul.open{ display:block; }
+      .menu-toggle{ display:block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Wrench icon"><path d="M22 19.07L13.91 11a6 6 0 01-7.88-7.88L8.5 5.59 11 8.09 8.09 11 5.59 8.5 3.12 10.97A6 6 0 0011 18.91L19.07 27 22 24.07l-3.5-3.5L22 19.07z"/></svg>
+        </div>
+        <span>Handytech</span>
+      </div>
+      <nav>
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact" class="cta-btn">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">Licensed • Insured • Local</div>
+          <h1>Reliable Home Repairs & Improvements—Fast, Fair, and Done Right</h1>
+          <p class="lead">Handytech helps homeowners and small businesses with repairs, installations, and small renovations. We show up on time, communicate clearly, and leave your space spotless.</p>
+          <div class="hero-cta">
+            <a class="cta-btn" href="#contact">Request a Free Quote</a>
+            <a class="outline" href="#services">See Services</a>
+          </div>
+          <div class="hero-badges" aria-label="Highlights">
+            <span class="badge">Same‑week scheduling</span>
+            <span class="badge">Up‑front pricing</span>
+            <span class="badge">5★ client reviews</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Popular services">
+          <h3 style="margin:0 0 6px">Most Requested This Month</h3>
+          <div class="grid services" style="grid-template-columns:1fr 1fr 1fr">
+            <div class="card"><h3>TV Mounting</h3><p>Hide wires • Level install</p></div>
+            <div class="card"><h3>Drywall Repair</h3><p>Patching • Texturing • Paint</p></div>
+            <div class="card"><h3>Fixtures</h3><p>Faucets • Lights • Fans</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="muted">If you don’t see what you need, just ask—we handle most small to mid‑size projects.</p>
+        <div class="grid services" style="margin-top:18px">
+          <div class="card"><h3>Carpentry</h3><p>Trim, doors, shelving, deck repairs</p></div>
+          <div class="card"><h3>Electrical</h3><p>Fixture swaps, outlets, switches (non‑permit)</p></div>
+          <div class="card"><h3>Plumbing</h3><p>Faucets, disposals, toilets, minor leaks</p></div>
+          <div class="card"><h3>Painting</h3><p>Rooms, touch‑ups, accent walls</p></div>
+          <div class="card"><h3>Tile & Flooring</h3><p>Backsplashes, vinyl plank installs</p></div>
+          <div class="card"><h3>Assembly</h3><p>Furniture, sheds, playsets</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why">
+      <div class="container">
+        <h2 class="section-title">Why Choose Handytech?</h2>
+        <div class="grid why">
+          <div class="point">
+            <div class="icon">🔧</div>
+            <div>
+              <h3 style="margin:0 0 6px">Craftsmanship You Can Trust</h3>
+              <p class="muted">We treat your home like our own—clean, careful, and code‑aware.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="icon">⏱️</div>
+            <div>
+              <h3 style="margin:0 0 6px">On‑Time & Communicative</h3>
+              <p class="muted">Transparent pricing and ETA updates—no surprises.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="icon">🛡️</div>
+            <div>
+              <h3 style="margin:0 0 6px">Licensed & Insured</h3>
+              <p class="muted">Safety first. We’re fully insured for your peace of mind.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Happy Customers</h2>
+        <div class="grid testimonials">
+          <div class="card"><p class="quote">“Quick, professional, and great attention to detail. Our new fixtures look amazing.”</p><p class="muted">— Sarah M.</p></div>
+          <div class="card"><p class="quote">“Showed up on time and finished ahead of schedule. Highly recommend Handytech!”</p><p class="muted">— Daniel R.</p></div>
+          <div class="card"><p class="quote">“Clear pricing and quality work. We’ll definitely call again.”</p><p class="muted">— Priya T.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Get a Free Quote</h2>
+        <p class="muted">Tell us a bit about your project. We typically respond within one business day.</p>
+        <div class="contact-card">
+          <form onsubmit="event.preventDefault(); handleSubmit(this);">
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px;">
+              <div><label for="name" class="muted">Name</label><input id="name" name="name" required placeholder="Your name" /></div>
+              <div><label for="email" class="muted">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px;">
+              <div><label for="phone" class="muted">Phone</label><input id="phone" name="phone" placeholder="(555) 123‑4567" /></div>
+              <div><label for="zip" class="muted">ZIP Code</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" placeholder="12345" /></div>
+            </div>
+            <div>
+              <label for="service" class="muted">Service Needed</label>
+              <input id="service" name="service" list="service-list" placeholder="e.g., TV Mounting, Faucet install" />
+              <datalist id="service-list">
+                <option value="TV Mounting"></option>
+                <option value="Drywall Repair"></option>
+                <option value="Fixture Replacement"></option>
+                <option value="Painting"></option>
+                <option value="Tile & Flooring"></option>
+                <option value="Assembly"></option>
+              </datalist>
+            </div>
+            <div>
+              <label for="message" class="muted">Project Details</label>
+              <textarea id="message" name="message" placeholder="Describe your project, timeline, and any photos/links."></textarea>
+            </div>
+            <button class="submit" type="submit">Send Request</button>
+            <p class="notice">Call or Text <strong>(914) 826-6155</strong> • Email: <strong>Handytech914@gmail.com</strong></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between;">
+      <div>© <span id="year"></span> Handytech. All rights reserved.</div>
+      <div>
+        <a href="#services" class="outline">Our Services</a>
+        <a href="#contact" class="cta-btn" style="margin-left:8px;">Book Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fake form submit (demo)
+    function handleSubmit(form){
+      const data = Object.fromEntries(new FormData(form).entries());
+      alert(`Thanks, ${data.name || 'there'}! We received your request and will contact you soon.`);
+      form.reset();
+    }
+  </script>
+</body>
+</html>
